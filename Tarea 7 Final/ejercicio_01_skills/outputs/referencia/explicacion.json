@@ -1,0 +1,14 @@
+{
+  "resumen": "Se transformó una especificación didáctica en requerimientos trazables, ticket, código y pruebas.",
+  "decisiones": [
+    "El umbral es configurable; la igualdad produce ALERTA.",
+    "Se rechazan booleanos y valores float no finitos.",
+    "Las pruebas de aceptación externas contrastan el contrato del documento.",
+    "La ejecución de referencia usa respuestas escritas previamente, no inferencia."
+  ],
+  "limitaciones": [
+    "No se conecta a equipos reales ni valida un umbral operativo.",
+    "Citas literales prueban procedencia, no fidelidad semántica completa.",
+    "Pasar estas pruebas no garantiza corrección para cualquier documento."
+  ]
+}

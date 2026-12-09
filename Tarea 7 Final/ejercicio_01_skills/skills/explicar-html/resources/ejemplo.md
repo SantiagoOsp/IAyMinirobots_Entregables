@@ -1,0 +1,1 @@
+Ejemplo didáctico de formato: un requisito de igualdad del umbral debe producir un criterio que pruebe exactamente el umbral. No añadir datos de este ejemplo a otro documento.

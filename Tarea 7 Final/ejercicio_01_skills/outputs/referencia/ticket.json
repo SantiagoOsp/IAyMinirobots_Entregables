@@ -1,0 +1,41 @@
+{
+  "titulo": "Clasificar temperatura del motor",
+  "objetivo": "Aplicar un umbral configurable sin efectos secundarios",
+  "alcance": [
+    "Función Python, validación de entrada y pruebas"
+  ],
+  "fuera_alcance": [
+    "PLC, lectura de sensores, alarmas físicas y certificación del umbral"
+  ],
+  "criterios": [
+    {
+      "requerimiento_id": "RF-01",
+      "criterio": "Crear evaluar_temperatura(temp_c, limite_c=80)."
+    },
+    {
+      "requerimiento_id": "RF-02",
+      "criterio": "Aceptar únicamente int o float finitos en ambos argumentos; rechazar bool y otros tipos con ValueError."
+    },
+    {
+      "requerimiento_id": "RF-03",
+      "criterio": "Si temp_c es mayor o igual a limite_c, estado debe ser ALERTA; si es menor, NORMAL."
+    },
+    {
+      "requerimiento_id": "RF-04",
+      "criterio": "Retornar exactamente un diccionario con estado y temperatura_c, conservando el valor de temp_c."
+    },
+    {
+      "requerimiento_id": "RF-05",
+      "criterio": "Permitir un limite_c configurable, incluyendo valores negativos finitos."
+    },
+    {
+      "requerimiento_id": "RF-06",
+      "criterio": "La función no debe acceder a red, archivos, hardware ni imprimir mensajes."
+    }
+  ],
+  "riesgos": [
+    "Tratar bool como int",
+    "Usar > en lugar de >=",
+    "No rechazar NaN"
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "metricas": {
+    "recuperador": "tfidf",
+    "hit_at_4": 1.0,
+    "positivos": 6,
+    "negativos_sin_hits": 2,
+    "negativos": 2,
+    "generacion_llm_evaluada": false,
+    "huella_chunks": "fe2696e2d67d9d24c9d91e0d160f8598a86f233b3d41e8312ff11279aa6a30d1",
+    "versiones": {
+      "siemens_v20_en": "11/2012 · A5E03728167",
+      "grundfos_nbs": "05/2025 · 99932034",
+      "interroll_ec5000": "4.0 · 10/2022"
+    }
+  },
+  "casos": [
+    {
+      "id": "Q1",
+      "doc_id": "siemens_v20_en",
+      "pregunta": "¿Qué indica F1 por sobrecorriente?",
+      "paginas": [
+        266
+      ],
+      "paginas_recuperadas": [
+        266
+      ],
+      "acierto": true,
+      "score_max": 0.1187
+    },
+    {
+      "id": "Q2",
+      "doc_id": "siemens_v20_en",
+      "pregunta": "¿Qué indica F2 por sobretensión?",
+      "paginas": [
+        266
+      ],
+      "paginas_recuperadas": [
+        266
+      ],
+      "acierto": true,
+      "score_max": 0.1224
+    },
+    {
+      "id": "Q3",
+      "doc_id": "grundfos_nbs",
+      "pregunta": "¿Cómo realizar el cebado?",
+      "paginas": [
+        16
+      ],
+      "paginas_recuperadas": [
+        16,
+        16,
+        16,
+        18
+      ],
+      "acierto": true,
+      "score_max": 0.2101
+    },
+    {
+      "id": "Q4",
+      "doc_id": "grundfos_nbs",
+      "pregunta": "¿Puede funcionar la bomba en seco?",
+      "paginas": [
+        17
+      ],
+      "paginas_recuperadas": [
+        17,
+        22
+      ],
+      "acierto": true,
+      "score_max": 0.274
+    },
+    {
+      "id": "Q5",
+      "doc_id": "interroll_ec5000",
+      "pregunta": "¿Qué identifica el anillo de color?",
+      "paginas": [
+        15
+      ],
+      "paginas_recuperadas": [
+        34,
+        15,
+        34
+      ],
+      "acierto": true,
+      "score_max": 0.3547
+    },
+    {
+      "id": "Q6",
+      "doc_id": "interroll_ec5000",
+      "pregunta": "¿Puedo conectar el BI bajo tensión?",
+      "paginas": [
+        35
+      ],
+      "paginas_recuperadas": [
+        35,
+        35
+      ],
+      "acierto": true,
+      "score_max": 0.3346
+    },
+    {
+      "id": "N1",
+      "doc_id": "grundfos_nbs",
+      "pregunta": "¿Cuál es el precio del Bitcoin hoy?",
+      "paginas": [],
+      "paginas_recuperadas": [],
+      "acierto": true,
+      "score_max": 0
+    },
+    {
+      "id": "N2",
+      "doc_id": "siemens_v20_en",
+      "pregunta": "¿Cuál es la receta de torta de chocolate?",
+      "paginas": [],
+      "paginas_recuperadas": [],
+      "acierto": true,
+      "score_max": 0
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "capturar-requerimientos": {
+    "origen": "referencia_escrita_sin_llm"
+  },
+  "documentar-ticket": {
+    "origen": "referencia_escrita_sin_llm"
+  },
+  "implementar-probar": {
+    "origen": "referencia_escrita_sin_llm"
+  },
+  "explicar-html": {
+    "origen": "referencia_escrita_sin_llm"
+  }
+}

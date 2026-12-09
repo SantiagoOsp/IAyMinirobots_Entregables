@@ -1,0 +1,54 @@
+{
+  "type": "object",
+  "properties": {
+    "requerimientos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "descripcion": {
+            "type": "string",
+            "minLength": 1
+          },
+          "fuente": {
+            "type": "string",
+            "minLength": 1
+          },
+          "ubicacion": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidencia": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "descripcion",
+          "fuente",
+          "ubicacion",
+          "evidencia"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "preguntas": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": [
+    "requerimientos",
+    "preguntas"
+  ],
+  "additionalProperties": false
+}

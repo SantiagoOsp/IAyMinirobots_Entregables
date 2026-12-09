@@ -1,0 +1,31 @@
+{
+  "type": "object",
+  "properties": {
+    "resumen": {
+      "type": "string",
+      "minLength": 1
+    },
+    "decisiones": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "limitaciones": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "resumen",
+    "decisiones",
+    "limitaciones"
+  ],
+  "additionalProperties": false
+}

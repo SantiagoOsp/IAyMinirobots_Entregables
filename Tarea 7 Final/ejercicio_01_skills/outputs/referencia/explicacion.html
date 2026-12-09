@@ -1,0 +1,130 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Informe del flujo de skills</title><style>body{font:16px/1.6 system-ui;margin:40px auto;max-width:1000px;padding:0 24px;color:#172b4d}h1,h2{color:#075985}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f5f9;padding:20px;border-radius:10px}li{margin-bottom:8px}</style></head><body><h1>Flujo industrial de cuatro skills</h1><h2>Resumen</h2><p>Se transformó una especificación didáctica en requerimientos trazables, ticket, código y pruebas.</p><h2>Decisiones</h2><ul><li>El umbral es configurable; la igualdad produce ALERTA.</li><li>Se rechazan booleanos y valores float no finitos.</li><li>Las pruebas de aceptación externas contrastan el contrato del documento.</li><li>La ejecución de referencia usa respuestas escritas previamente, no inferencia.</li></ul><h2>Limitaciones</h2><ul><li>No se conecta a equipos reales ni valida un umbral operativo.</li><li>Citas literales prueban procedencia, no fidelidad semántica completa.</li><li>Pasar estas pruebas no garantiza corrección para cualquier documento.</li></ul><h2>modo</h2><pre>referencia</pre><h2>requerimientos</h2><pre>{
+  &quot;requerimientos&quot;: [
+    {
+      &quot;id&quot;: &quot;RF-01&quot;,
+      &quot;descripcion&quot;: &quot;Crear evaluar_temperatura(temp_c, limite_c=80).&quot;,
+      &quot;fuente&quot;: &quot;especificacion_motor.txt&quot;,
+      &quot;ubicacion&quot;: &quot;línea 2&quot;,
+      &quot;evidencia&quot;: &quot;RF-01: Crear evaluar_temperatura(temp_c, limite_c=80).&quot;
+    },
+    {
+      &quot;id&quot;: &quot;RF-02&quot;,
+      &quot;descripcion&quot;: &quot;Aceptar únicamente int o float finitos en ambos argumentos; rechazar bool y otros tipos con ValueError.&quot;,
+      &quot;fuente&quot;: &quot;especificacion_motor.txt&quot;,
+      &quot;ubicacion&quot;: &quot;línea 3&quot;,
+      &quot;evidencia&quot;: &quot;RF-02: Aceptar únicamente int o float finitos en ambos argumentos; rechazar bool y otros tipos con ValueError.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;RF-03&quot;,
+      &quot;descripcion&quot;: &quot;Si temp_c es mayor o igual a limite_c, estado debe ser ALERTA; si es menor, NORMAL.&quot;,
+      &quot;fuente&quot;: &quot;especificacion_motor.txt&quot;,
+      &quot;ubicacion&quot;: &quot;línea 4&quot;,
+      &quot;evidencia&quot;: &quot;RF-03: Si temp_c es mayor o igual a limite_c, estado debe ser ALERTA; si es menor, NORMAL.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;RF-04&quot;,
+      &quot;descripcion&quot;: &quot;Retornar exactamente un diccionario con estado y temperatura_c, conservando el valor de temp_c.&quot;,
+      &quot;fuente&quot;: &quot;especificacion_motor.txt&quot;,
+      &quot;ubicacion&quot;: &quot;línea 5&quot;,
+      &quot;evidencia&quot;: &quot;RF-04: Retornar exactamente un diccionario con estado y temperatura_c, conservando el valor de temp_c.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;RF-05&quot;,
+      &quot;descripcion&quot;: &quot;Permitir un limite_c configurable, incluyendo valores negativos finitos.&quot;,
+      &quot;fuente&quot;: &quot;especificacion_motor.txt&quot;,
+      &quot;ubicacion&quot;: &quot;línea 6&quot;,
+      &quot;evidencia&quot;: &quot;RF-05: Permitir un limite_c configurable, incluyendo valores negativos finitos.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;RF-06&quot;,
+      &quot;descripcion&quot;: &quot;La función no debe acceder a red, archivos, hardware ni imprimir mensajes.&quot;,
+      &quot;fuente&quot;: &quot;especificacion_motor.txt&quot;,
+      &quot;ubicacion&quot;: &quot;línea 7&quot;,
+      &quot;evidencia&quot;: &quot;RF-06: La función no debe acceder a red, archivos, hardware ni imprimir mensajes.&quot;
+    }
+  ],
+  &quot;preguntas&quot;: []
+}</pre><h2>ticket</h2><pre>{
+  &quot;titulo&quot;: &quot;Clasificar temperatura del motor&quot;,
+  &quot;objetivo&quot;: &quot;Aplicar un umbral configurable sin efectos secundarios&quot;,
+  &quot;alcance&quot;: [
+    &quot;Función Python, validación de entrada y pruebas&quot;
+  ],
+  &quot;fuera_alcance&quot;: [
+    &quot;PLC, lectura de sensores, alarmas físicas y certificación del umbral&quot;
+  ],
+  &quot;criterios&quot;: [
+    {
+      &quot;requerimiento_id&quot;: &quot;RF-01&quot;,
+      &quot;criterio&quot;: &quot;Crear evaluar_temperatura(temp_c, limite_c=80).&quot;
+    },
+    {
+      &quot;requerimiento_id&quot;: &quot;RF-02&quot;,
+      &quot;criterio&quot;: &quot;Aceptar únicamente int o float finitos en ambos argumentos; rechazar bool y otros tipos con ValueError.&quot;
+    },
+    {
+      &quot;requerimiento_id&quot;: &quot;RF-03&quot;,
+      &quot;criterio&quot;: &quot;Si temp_c es mayor o igual a limite_c, estado debe ser ALERTA; si es menor, NORMAL.&quot;
+    },
+    {
+      &quot;requerimiento_id&quot;: &quot;RF-04&quot;,
+      &quot;criterio&quot;: &quot;Retornar exactamente un diccionario con estado y temperatura_c, conservando el valor de temp_c.&quot;
+    },
+    {
+      &quot;requerimiento_id&quot;: &quot;RF-05&quot;,
+      &quot;criterio&quot;: &quot;Permitir un limite_c configurable, incluyendo valores negativos finitos.&quot;
+    },
+    {
+      &quot;requerimiento_id&quot;: &quot;RF-06&quot;,
+      &quot;criterio&quot;: &quot;La función no debe acceder a red, archivos, hardware ni imprimir mensajes.&quot;
+    }
+  ],
+  &quot;riesgos&quot;: [
+    &quot;Tratar bool como int&quot;,
+    &quot;Usar &gt; en lugar de &gt;=&quot;,
+    &quot;No rechazar NaN&quot;
+  ]
+}</pre><h2>codigo_python</h2><pre>import math
+
+def evaluar_temperatura(temp_c, limite_c=80):
+    for valor in (temp_c, limite_c):
+        if type(valor) not in (int, float):
+            raise ValueError(&#x27;Se requiere int o float, excluyendo bool&#x27;)
+        if isinstance(valor, float) and not math.isfinite(valor):
+            raise ValueError(&#x27;Se requiere un valor finito&#x27;)
+    return {&#x27;estado&#x27;: &#x27;ALERTA&#x27; if temp_c &gt;= limite_c else &#x27;NORMAL&#x27;,
+            &#x27;temperatura_c&#x27;: temp_c}
+</pre><h2>pruebas_propuestas</h2><pre>import unittest
+from implementacion import evaluar_temperatura
+class PruebasPropuestas(unittest.TestCase):
+    def test_alerta(self): self.assertEqual(evaluar_temperatura(90)[&#x27;estado&#x27;], &#x27;ALERTA&#x27;)
+    def test_normal(self): self.assertEqual(evaluar_temperatura(20)[&#x27;estado&#x27;], &#x27;NORMAL&#x27;)
+    def test_igualdad(self): self.assertEqual(evaluar_temperatura(80)[&#x27;estado&#x27;], &#x27;ALERTA&#x27;)
+    def test_otro_limite(self): self.assertEqual(evaluar_temperatura(40, 30)[&#x27;estado&#x27;], &#x27;ALERTA&#x27;)
+    def test_invalido(self):
+        with self.assertRaises(ValueError): evaluar_temperatura(True)
+</pre><h2>pruebas_aceptacion</h2><pre>import unittest
+from implementacion import evaluar_temperatura as f
+
+class Aceptacion(unittest.TestCase):
+    def test_menor(self): self.assertEqual(f(79), {&#x27;estado&#x27;: &#x27;NORMAL&#x27;, &#x27;temperatura_c&#x27;: 79})
+    def test_igual(self): self.assertEqual(f(80), {&#x27;estado&#x27;: &#x27;ALERTA&#x27;, &#x27;temperatura_c&#x27;: 80})
+    def test_mayor(self): self.assertEqual(f(81.5), {&#x27;estado&#x27;: &#x27;ALERTA&#x27;, &#x27;temperatura_c&#x27;: 81.5})
+    def test_limite_alternativo(self): self.assertEqual(f(65, 65)[&#x27;estado&#x27;], &#x27;ALERTA&#x27;)
+    def test_negativos(self): self.assertEqual(f(-11, -10)[&#x27;estado&#x27;], &#x27;NORMAL&#x27;)
+    def test_cero(self): self.assertEqual(f(0, 0)[&#x27;estado&#x27;], &#x27;ALERTA&#x27;)
+    def test_entero_grande(self): self.assertEqual(f(10**400)[&#x27;estado&#x27;], &#x27;ALERTA&#x27;)
+    def test_claves(self): self.assertEqual(set(f(20)), {&#x27;estado&#x27;, &#x27;temperatura_c&#x27;})
+    def test_invalidos_temp(self):
+        for v in [True, False, &#x27;80&#x27;, None, [], float(&#x27;nan&#x27;), float(&#x27;inf&#x27;), -float(&#x27;inf&#x27;)]:
+            with self.subTest(valor=repr(v)):
+                with self.assertRaises(ValueError): f(v)
+    def test_invalidos_limite(self):
+        for v in [True, False, &#x27;80&#x27;, None, {}, float(&#x27;nan&#x27;), float(&#x27;inf&#x27;), -float(&#x27;inf&#x27;)]:
+            with self.subTest(valor=repr(v)):
+                with self.assertRaises(ValueError): f(20, v)
+</pre><h2>resultado_pruebas</h2><pre>{
+  &quot;estado&quot;: &quot;APROBADO&quot;,
+  &quot;returncode&quot;: 0,
+  &quot;salida&quot;: &quot;test_cero (test_aceptacion.Aceptacion.test_cero) ... ok\ntest_claves (test_aceptacion.Aceptacion.test_claves) ... ok\ntest_entero_grande (test_aceptacion.Aceptacion.test_entero_grande) ... ok\ntest_igual (test_aceptacion.Aceptacion.test_igual) ... ok\ntest_invalidos_limite (test_aceptacion.Aceptacion.test_invalidos_limite) ... ok\ntest_invalidos_temp (test_aceptacion.Aceptacion.test_invalidos_temp) ... ok\ntest_limite_alternativo (test_aceptacion.Aceptacion.test_limite_alternativo) ... ok\ntest_mayor (test_aceptacion.Aceptacion.test_mayor) ... ok\ntest_menor (test_aceptacion.Aceptacion.test_menor) ... ok\ntest_negativos (test_aceptacion.Aceptacion.test_negativos) ... ok\ntest_alerta (test_propuestas.PruebasPropuestas.test_alerta) ... ok\ntest_igualdad (test_propuestas.PruebasPropuestas.test_igualdad) ... ok\ntest_invalido (test_propuestas.PruebasPropuestas.test_invalido) ... ok\ntest_normal (test_propuestas.PruebasPropuestas.test_normal) ... ok\ntest_otro_limite (test_propuestas.PruebasPropuestas.test_otro_limite) ... ok\n\n----------------------------------------------------------------------\nRan 15 tests in 0.001s\n\nOK\n&quot;
+}</pre></body></html>

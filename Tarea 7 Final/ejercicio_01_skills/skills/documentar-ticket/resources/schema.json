@@ -1,0 +1,68 @@
+{
+  "type": "object",
+  "properties": {
+    "titulo": {
+      "type": "string",
+      "minLength": 1
+    },
+    "objetivo": {
+      "type": "string",
+      "minLength": 1
+    },
+    "alcance": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "fuera_alcance": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "criterios": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "requerimiento_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "criterio": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "requerimiento_id",
+          "criterio"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "riesgos": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "titulo",
+    "objetivo",
+    "alcance",
+    "fuera_alcance",
+    "criterios",
+    "riesgos"
+  ],
+  "additionalProperties": false
+}

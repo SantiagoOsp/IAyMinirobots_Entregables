@@ -1,0 +1,29 @@
+[
+  {
+    "id": "siemens_v20_en",
+    "titulo": "SINAMICS V20 Inverter — Operating Instructions",
+    "fabricante": "Siemens",
+    "version": "11/2012 · A5E03728167",
+    "url": "https://cache.industry.siemens.com/dl/files/507/103596507/att_110273/v1/v20_operating_instructions_complete_en-US_en-US.pdf",
+    "archivo": "siemens_v20_en.pdf",
+    "sha256": "e280a78f74537458c4b7575018379399339c456464a54ccb3c27f93c16060fd7"
+  },
+  {
+    "id": "grundfos_nbs",
+    "titulo": "NBS — Installation and operating instructions",
+    "fabricante": "Grundfos",
+    "version": "05/2025 · 99932034",
+    "url": "https://api.grundfos.com/literature/Grundfosliterature-6512467.pdf",
+    "archivo": "grundfos_nbs.pdf",
+    "sha256": "87c97b363740363b21edb69966604b9f8528e1b9effb361ec0da8cdff9df9990"
+  },
+  {
+    "id": "interroll_ec5000",
+    "titulo": "RollerDrive EC5000 — Operating manual",
+    "fabricante": "Interroll",
+    "version": "4.0 · 10/2022",
+    "url": "https://www.interroll.com/fileadmin/Downloads/User_Manuals/RollerDrive/User_Manual_EC5000_EN.pdf",
+    "archivo": "interroll_ec5000.pdf",
+    "sha256": "7a6e5407be01e4491f69ab0a805552ccaf0f1a101104eb081e645deb52b881c6"
+  }
+]
